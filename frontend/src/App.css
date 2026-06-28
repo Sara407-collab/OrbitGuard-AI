@@ -1,0 +1,97 @@
+/* Wishing Star - Custom Stylesheet */
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(3, 0, 11, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 70, 239, 0.5);
+  box-shadow: 0 0 10px rgba(217, 70, 239, 0.5);
+}
+
+/* Custom glassmorphism cards */
+.glass-panel {
+  background: rgba(8, 7, 26, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-panel-pink {
+  background: rgba(18, 5, 20, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 20, 147, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+}
+
+/* Neon text glow effects */
+.glow-text-pink {
+  text-shadow: 0 0 10px rgba(255, 20, 147, 0.65), 0 0 20px rgba(255, 20, 147, 0.3);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 10px rgba(157, 78, 221, 0.65), 0 0 20px rgba(157, 78, 221, 0.3);
+}
+
+.glow-shadow-pink {
+  box-shadow: 0 0 15px rgba(255, 20, 147, 0.45);
+}
+
+.glow-shadow-purple {
+  box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+}
+
+/* Custom dynamic animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.7;
+    text-shadow: 0 0 8px rgba(255, 20, 147, 0.4);
+  }
+  50% {
+    opacity: 1;
+    text-shadow: 0 0 18px rgba(255, 20, 147, 0.8), 0 0 28px rgba(255, 20, 147, 0.4);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.5s ease-in-out infinite;
+}
+
+/* Cosmic scanning overlay (subtle scanline grid) */
+.cosmic-grid {
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(139, 92, 246, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.02) 1px, transparent 1px);
+}
+
+.starry-overlay {
+  background-image: radial-gradient(circle at center, transparent 0%, rgba(2, 0, 10, 0.8) 80%);
+}

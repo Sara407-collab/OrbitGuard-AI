@@ -1,0 +1,943 @@
+/* ==========================================================================
+   Cozy Twin Star Room - Stylesheet
+   ========================================================================== */
+
+/* Design System & Themes */
+:root {
+  /* Soft Pastel Color Palette */
+  --bg-gradient: linear-gradient(135deg, #f5effa 0%, #e5d9f2 50%, #dcd1eb 100%);
+  --room-wall: #f1ecf6;
+  --room-wall-shadow: #e5d9f0;
+  --room-floor: linear-gradient(180deg, #dfd0c4 0%, #cebeaf 100%);
+  --room-floor-trim: #bdae9f;
+  
+  /* Furniture Colors */
+  --wood-light: #ebd8c8;
+  --wood-dark: #cfbaaa;
+  --bed-sheet: #fde8e5;
+  --bed-blanket: #f9cbd3;
+  --bed-frame: #dfc8b8;
+  --rug-color: #fcf1eb;
+  
+  /* Glassmorphism Panel styles */
+  --panel-bg: rgba(255, 255, 255, 0.45);
+  --panel-border: rgba(255, 255, 255, 0.6);
+  --panel-shadow: 0 10px 30px rgba(135, 115, 155, 0.1);
+  --panel-blur: blur(20px);
+
+  /* Fonts */
+  --font-sans: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  /* UI Text Colors */
+  --text-main: #4a3e56;
+  --text-muted: #7d6e8b;
+  --text-white: #ffffff;
+  
+  /* Accents */
+  --color-gold: #ffd269;
+  --color-glow: rgba(255, 210, 105, 0.8);
+  --color-error: rgba(243, 172, 172, 0.85);
+
+  /* Animation Durations */
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Resets & Body */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Ambient glow background decoration */
+.ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  height: 90%;
+  background: radial-gradient(circle, rgba(255, 253, 245, 0.6) 0%, rgba(229, 217, 242, 0) 70%);
+  z-index: 0;
+  pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1;
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: var(--panel-blur);
+  -webkit-backdrop-filter: var(--panel-blur);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  border-radius: 24px;
+  padding: 20px 30px;
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 40px rgba(135, 115, 155, 0.15);
+}
+
+/* Game HUD */
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.hud-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.game-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.hud-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* Progress Counter */
+.progress-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.4);
+  padding: 8px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  font-weight: 600;
+}
+
+.progress-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.progress-value {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* Button Styling */
+.control-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.hud-btn {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 8px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+
+.hud-btn:hover {
+  background: var(--text-main);
+  color: var(--text-white);
+  border-color: var(--text-main);
+  transform: translateY(-2px);
+}
+
+.hud-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  transition: transform 0.5s ease;
+}
+
+.hud-btn:hover .btn-icon {
+  transform: rotate(15deg);
+}
+
+#reset-btn:hover .btn-icon {
+  transform: rotate(-180deg);
+}
+
+/* Game Area Layout */
+.game-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Room Aspect-Ratio Wrapper */
+.room-wrapper {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--panel-bg);
+  border-radius: 32px;
+  padding: 10px;
+  box-shadow: var(--panel-shadow);
+  border: 1px solid var(--panel-border);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Cozy Room Container */
+.cozy-room {
+  width: 100%;
+  height: 100%;
+  background: var(--room-wall);
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 20px 40px rgba(0, 0, 0, 0.03);
+}
+
+/* Room Wall Shadow / Corner Crease */
+.cozy-room::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80%; /* Wall height */
+  background: linear-gradient(to right, rgba(0,0,0,0.02) 0%, transparent 10%, transparent 90%, rgba(0,0,0,0.02) 100%);
+  pointer-events: none;
+}
+
+/* Floor styling */
+.cozy-room::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 20%; /* Floor height */
+  background: var(--room-floor);
+  border-top: 5px solid var(--room-floor-trim);
+  z-index: 1;
+}
+
+/* Wall molding/skirting trim */
+.room-skirting {
+  position: absolute;
+  bottom: 20%;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: #ded5c9;
+  z-index: 1;
+}
+
+/* Room Window Frame */
+.room-window {
+  position: absolute;
+  top: 8%;
+  left: 36%;
+  width: 28%;
+  height: 50%;
+  border-radius: 50% 50% 0 0; /* Arched window */
+  border: 8px solid var(--wood-light);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08), inset 0 2px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  z-index: 2;
+  background: #111124;
+}
+
+.window-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Window Grids */
+.window-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: var(--wood-light);
+}
+
+.window-frame::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--wood-light);
+}
+
+/* Sky Inside Window */
+.sky-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #11112a 0%, #1c1a3b 60%, #2f254f 100%);
+  overflow: hidden;
+  transition: background 1.5s ease;
+}
+
+/* Drift Clouds in Sky */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50px;
+  pointer-events: none;
+}
+
+.cloud-1 {
+  top: 20%;
+  left: -20%;
+  width: 40px;
+  height: 12px;
+  animation: floatCloud 25s linear infinite;
+}
+
+.cloud-2 {
+  top: 45%;
+  left: -40%;
+  width: 60px;
+  height: 16px;
+  animation: floatCloud 38s linear infinite;
+  animation-delay: 5s;
+}
+
+@keyframes floatCloud {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(300px); }
+}
+
+/* ==========================================================================
+   FURNITURE STRUCTURES (Non-interactive visual backgrounds)
+   ========================================================================== */
+
+.furniture {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Bookshelf (Right side) */
+.bookshelf {
+  right: 5%;
+  bottom: 20%;
+  width: 20%;
+  height: 60%;
+  border-left: 6px solid var(--wood-dark);
+  border-right: 6px solid var(--wood-dark);
+  border-top: 6px solid var(--wood-dark);
+  z-index: 2;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.03);
+}
+
+.shelf {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--wood-dark);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.shelf-top { top: 30%; }
+.shelf-middle { top: 60%; }
+.shelf-bottom { bottom: 0; }
+
+/* Bed (Left side) */
+.bed {
+  left: 6%;
+  bottom: 12%;
+  width: 26%;
+  height: 28%;
+  z-index: 2;
+}
+
+.bed-frame {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 15%;
+  background: var(--bed-frame);
+  border-radius: 4px;
+}
+
+.bed-mattress {
+  position: absolute;
+  bottom: 15%;
+  left: 2%;
+  width: 96%;
+  height: 35%;
+  background: var(--bed-sheet);
+  border-radius: 6px 6px 0 0;
+  box-shadow: inset 0 -5px 10px rgba(0,0,0,0.02);
+}
+
+.bed-blanket {
+  position: absolute;
+  bottom: 15%;
+  right: 2%;
+  width: 70%;
+  height: 40%;
+  background: var(--bed-blanket);
+  border-radius: 4px 6px 0 0;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.03);
+}
+
+/* Bed Pillow Base (visual placeholder cushion) */
+.bed-pillow-base {
+  position: absolute;
+  bottom: 45%;
+  left: 6%;
+  width: 8%;
+  height: 15%;
+  background: #fdf5f2;
+  border-radius: 4px;
+  transform: rotate(-5deg);
+  opacity: 0.8;
+}
+
+/* Desk (Center-Right) */
+.desk {
+  left: 56%;
+  bottom: 12%;
+  width: 22%;
+  height: 20%;
+  z-index: 2;
+}
+
+.desk-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 15%;
+  background: var(--wood-light);
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.03);
+}
+
+.desk-leg {
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  height: 85%;
+  background: #d6bfb0;
+}
+
+.desk-leg-left { left: 8%; }
+.desk-leg-right { right: 8%; }
+
+/* Nightstand (Next to bed) */
+.nightstand {
+  left: 30%;
+  bottom: 15%;
+  width: 6.5%;
+  height: 19%;
+  z-index: 2;
+  background: #fbf6f0;
+  border: 4px solid var(--wood-light);
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+.nightstand-top {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: calc(100% + 8px);
+  height: 6px;
+  background: var(--wood-light);
+  border-radius: 2px;
+}
+
+.nightstand-drawer {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 80%;
+  height: 35%;
+  border: 1px solid #ebd8c8;
+  border-radius: 4px;
+  background: #fbfcfb;
+}
+
+.drawer-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #a48c7e;
+}
+
+/* Cozy Floor Rug */
+.rug {
+  left: 40%;
+  bottom: 3%;
+  width: 25%;
+  height: 8%;
+  background: var(--rug-color);
+  border-radius: 50%;
+  z-index: 1; /* Under furniture legs, over floor trim */
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.02), 0 2px 10px rgba(0,0,0,0.01);
+}
+
+/* Hanging Wall Shelves */
+.wall-shelf {
+  left: 10%;
+  bottom: 57%;
+  width: 22%;
+  height: 5px;
+  background: var(--wood-light);
+  border-radius: 2px;
+  z-index: 2;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.03);
+}
+
+/* Wall clock / art hanging line */
+.wall-art-base {
+  left: 15%;
+  bottom: 65%;
+  width: 12%;
+  height: 2px;
+  background: #ebd8c8;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   INTERACTIVE ROOM OBJECTS
+   ========================================================================== */
+
+.room-object {
+  position: absolute;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.svg-element {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+  transition: var(--transition-smooth);
+}
+
+/* Hover State */
+.room-object:hover {
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 10px rgba(255, 230, 140, 0.8));
+}
+
+/* Selected State (Glowing pulse) */
+.room-object.selected {
+  transform: scale(1.15);
+  animation: selectedPulse 2s infinite ease-in-out;
+  filter: drop-shadow(0 0 15px var(--color-gold)) drop-shadow(0 0 25px var(--color-glow));
+}
+
+@keyframes selectedPulse {
+  0% { transform: scale(1.15); }
+  50% { transform: scale(1.22); }
+  100% { transform: scale(1.15); }
+}
+
+/* Glowing background behind lamps when unmatched */
+.room-object[data-type="lamp"]::before {
+  content: '';
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, rgba(255,235,180,0.5) 0%, rgba(255,235,180,0) 70%);
+  pointer-events: none;
+  opacity: 0.8;
+  z-index: -1;
+  transition: opacity 0.5s ease;
+}
+
+.room-object[data-type="lamp"].matched::before {
+  opacity: 0;
+}
+
+/* Mismatch Shake Animation */
+.room-object.shake {
+  animation: mismatchShake 0.4s ease-in-out;
+  filter: drop-shadow(0 0 12px var(--color-error));
+}
+
+@keyframes mismatchShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px) rotate(-3deg); }
+  40%, 80% { transform: translateX(6px) rotate(3deg); }
+}
+
+/* Candle flame minor flickering */
+.candle-flame {
+  transform-origin: bottom center;
+  animation: flicker 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  0% { transform: scale(1) rotate(-1deg); }
+  100% { transform: scale(1.08) rotate(2deg); opacity: 0.95; }
+}
+
+/* Match fadeout state */
+.room-object.matched {
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.6, -0.28, 0.735, 0.045);
+}
+
+/* ==========================================================================
+   DYNAMIC INTERACTION & PARTICLES
+   ========================================================================== */
+
+/* Overlays */
+.particle-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.interaction-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 11;
+  pointer-events: none;
+}
+
+/* Temporary floating matched star */
+.matched-floating-star {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  color: var(--color-gold);
+  z-index: 12;
+  filter: drop-shadow(0 0 12px #ffd700) drop-shadow(0 0 20px #ffea70);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: floatStarUp 2.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes floatStarUp {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.0);
+  }
+  100% {
+    /* Floats upward toward the window sky area (approx. Y: 25%) */
+    top: 25%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.8;
+  }
+}
+
+/* Permanent small stars inside the window sky */
+.sky-star {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  color: var(--color-gold);
+  filter: drop-shadow(0 0 4px #ffd700);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+  animation: skyStarAppear 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes skyStarAppear {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.85); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); filter: drop-shadow(0 0 8px #ffd700); }
+}
+
+/* ==========================================================================
+   VICTORY & MESSAGING
+   ========================================================================== */
+
+/* Room Brightness victory shift */
+.cozy-room.victory-bright {
+  background: #fbf9fc;
+  box-shadow: inset 0 0 100px rgba(255, 245, 215, 0.4);
+  transition: background 2.5s ease-in-out, box-shadow 2.5s ease-in-out;
+}
+
+.cozy-room.victory-bright .sky-container {
+  background: linear-gradient(180deg, #1b163e 0%, #322b63 50%, #523f85 100%);
+}
+
+.cozy-room.victory-bright .sky-star {
+  animation: victoryTwinkle 2s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 8px #ffd700) drop-shadow(0 0 15px #ffffff);
+}
+
+@keyframes victoryTwinkle {
+  0% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.9); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+/* Victory Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(45, 33, 58, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+/* Victory Card */
+.victory-card {
+  max-width: 480px;
+  width: 90%;
+  padding: 40px 30px;
+  transform: translateY(30px);
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: center;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.modal-overlay.active .victory-card {
+  transform: translateY(0);
+}
+
+.victory-star-icon {
+  font-size: 3.5rem;
+  color: var(--color-gold);
+  margin-bottom: 16px;
+  display: inline-block;
+  animation: floatStar 3s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 12px #ffd700);
+}
+
+@keyframes floatStar {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-8px) scale(1.1); }
+}
+
+.victory-title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 12px;
+}
+
+.victory-message {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 28px;
+  line-height: 1.5;
+}
+
+.primary-btn {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-white);
+  background: linear-gradient(135deg, #a788d6 0%, #8765c4 100%);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(135, 101, 196, 0.3);
+  transition: var(--transition-smooth);
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(135, 101, 196, 0.4);
+  background: linear-gradient(135deg, #b293e0 0%, #906fcf 100%);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+/* Game Info / Guide Footer */
+.game-footer {
+  text-align: center;
+  padding: 15px 25px;
+}
+
+.guide-text {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.guide-text strong {
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   RESPONSIVENESS & UTILITIES
+   ========================================================================== */
+
+.text-center { text-align: center; }
+.hidden { display: none !important; }
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 12px;
+    gap: 12px;
+  }
+  
+  .game-hud {
+    padding: 15px;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  
+  .hud-left {
+    align-items: center;
+  }
+  
+  .game-title {
+    font-size: 1.8rem;
+  }
+  
+  .hud-right {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  
+  .progress-container {
+    justify-content: center;
+  }
+  
+  .control-buttons {
+    justify-content: center;
+  }
+  
+  .room-wrapper {
+    aspect-ratio: 4 / 3; /* slightly taller on mobile to fit items comfortably */
+  }
+
+  .game-footer {
+    padding: 12px;
+  }
+  
+  .guide-text {
+    font-size: 0.85rem;
+  }
+}

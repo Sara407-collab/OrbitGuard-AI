@@ -1,0 +1,122 @@
+[
+  {
+    "satellite_id": "ISS-01",
+    "name": "International Space Station (ISS)",
+    "orbit": "LEO",
+    "altitude": 420,
+    "inclination": 51.6,
+    "launch_year": 1998,
+    "operator": "NASA / Roscosmos / ESA / JAXA",
+    "status": "Active",
+    "shielding": "Enhanced",
+    "description": "Habitable artificial satellite in low Earth orbit acting as a microgravity research laboratory."
+  },
+  {
+    "satellite_id": "HST-02",
+    "name": "Hubble Space Telescope",
+    "orbit": "LEO",
+    "altitude": 540,
+    "inclination": 28.5,
+    "launch_year": 1990,
+    "operator": "NASA / ESA",
+    "status": "Active",
+    "shielding": "Standard",
+    "description": "Famous space telescope providing high-resolution images of deep space."
+  },
+  {
+    "satellite_id": "SL-4012",
+    "name": "Starlink-4012",
+    "orbit": "LEO",
+    "altitude": 550,
+    "inclination": 53.0,
+    "launch_year": 2022,
+    "operator": "SpaceX",
+    "status": "Active",
+    "shielding": "Standard",
+    "description": "Commercial internet communication satellite part of the Starlink megaconstellation."
+  },
+  {
+    "satellite_id": "SL-5023",
+    "name": "Starlink-5023",
+    "orbit": "LEO",
+    "altitude": 550,
+    "inclination": 53.0,
+    "launch_year": 2023,
+    "operator": "SpaceX",
+    "status": "Active",
+    "shielding": "Standard",
+    "description": "Commercial internet communication satellite. Sensitive to high LEO atmospheric drag."
+  },
+  {
+    "satellite_id": "GPS-III-04",
+    "name": "GPS-III-SV04 (Sacagawea)",
+    "orbit": "MEO",
+    "altitude": 20200,
+    "inclination": 55.0,
+    "launch_year": 2020,
+    "operator": "US Space Force",
+    "status": "Active",
+    "shielding": "Military-Grade",
+    "description": "High-accuracy global positioning system satellite critical for global navigation."
+  },
+  {
+    "satellite_id": "GALILEO-24",
+    "name": "Galileo-FOC-24",
+    "orbit": "MEO",
+    "altitude": 23222,
+    "inclination": 56.0,
+    "launch_year": 2021,
+    "operator": "ESA (European Union)",
+    "status": "Active",
+    "shielding": "Enhanced",
+    "description": "European civil global navigation satellite system providing independent navigation services."
+  },
+  {
+    "satellite_id": "GOES-16",
+    "name": "GOES-16 (East)",
+    "orbit": "GEO",
+    "altitude": 35786,
+    "inclination": 0.0,
+    "launch_year": 2016,
+    "operator": "NOAA / NASA",
+    "status": "Active",
+    "shielding": "Enhanced",
+    "description": "Geostationary weather satellite monitoring the Americas and space weather."
+  },
+  {
+    "satellite_id": "INMARSAT-6",
+    "name": "Inmarsat-6 F1",
+    "orbit": "GEO",
+    "altitude": 35786,
+    "inclination": 3.5,
+    "launch_year": 2021,
+    "operator": "Inmarsat",
+    "status": "Active",
+    "shielding": "Standard",
+    "description": "Dual-payload commercial mobile communication satellite supporting L-band and Ka-band networks."
+  },
+  {
+    "satellite_id": "SDO-09",
+    "name": "Solar Dynamics Observatory (SDO)",
+    "orbit": "GEO",
+    "altitude": 35780,
+    "inclination": 28.5,
+    "launch_year": 2010,
+    "operator": "NASA",
+    "status": "Active",
+    "shielding": "Enhanced",
+    "description": "NASA mission studying the Sun's magnetic activity and solar weather drivers."
+  },
+  {
+    "satellite_id": "JWST-05",
+    "name": "James Webb Space Telescope (JWST)",
+    "orbit": "GEO",
+    "altitude": 35786,
+    "inclination": 0.0,
+    "launch_year": 2021,
+    "operator": "NASA / ESA / CSA",
+    "status": "Active",
+    "shielding": "Enhanced",
+    "description": "Deep-space infrared telescope operating near the Sun-Earth L2 Lagrange point (mapped to GEO orbit space weather zone)."
+  }
+]
